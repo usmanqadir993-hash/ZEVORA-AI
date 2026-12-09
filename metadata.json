@@ -1,0 +1,6 @@
+{
+  "name": "ZEVORA — International Digital Agency",
+  "description": "ZEVORA is a full-service digital agency delivering custom web development, video editing, SEO, digital advertising, social media management, business automation, and brand identity design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

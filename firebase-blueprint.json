@@ -1,0 +1,476 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private client profile record containing PII restricted to the account owner and agency administrators.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "location": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative agency administrator allowlist entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "ProjectOrder": {
+      "title": "ProjectOrder",
+      "description": "Client service enquiry and managed agency project order.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clientEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "serviceCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "serviceOption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "packageTier": {
+          "type": "string",
+          "enum": ["Silver", "Gold", "Diamond", "Starter", "Professional", "Custom"],
+          "maxLength": 30
+        },
+        "industryType": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "projectDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "budget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "preferredDeadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "referenceLinks": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "additionalRequirements": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Enquiry Received",
+            "In Review",
+            "In Progress",
+            "Awaiting Feedback",
+            "Revision Requested",
+            "Completed",
+            "Cancelled"
+          ],
+          "maxLength": 40
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pending", "Invoice Sent", "Deposit Paid", "Paid in Full"],
+          "maxLength": 40
+        },
+        "deliveryUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "deliveryNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "revisionNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientId",
+        "clientName",
+        "clientEmail",
+        "whatsappNumber",
+        "serviceCategory",
+        "serviceOption",
+        "packageTier",
+        "projectDescription",
+        "budget",
+        "preferredDeadline",
+        "status",
+        "paymentStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderMessage": {
+      "title": "OrderMessage",
+      "description": "Message thread item inside a managed project order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["client", "admin"],
+          "maxLength": 20
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "ServiceConfig": {
+      "title": "ServiceConfig",
+      "description": "Admin-editable service pricing tiers and metadata override.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "startingPriceInr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "startingPriceUsd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "silverPrice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "silverDelivery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "silverRevisions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "goldPrice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "goldDelivery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "goldRevisions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "diamondPrice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "diamondDelivery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "diamondRevisions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "tagline",
+        "startingPriceInr",
+        "startingPriceUsd",
+        "silverPrice",
+        "silverDelivery",
+        "silverRevisions",
+        "goldPrice",
+        "goldDelivery",
+        "goldRevisions",
+        "diamondPrice",
+        "diamondDelivery",
+        "diamondRevisions",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Agency demonstration showcase or verified client case study.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "deliverables": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "industry",
+        "summary",
+        "deliverables",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Verified genuine client review added by agency administrator.",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleAndCompany": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "serviceUsed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["clientName", "roleAndCompany", "serviceUsed", "quote", "outcome", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private client profile records readable and writable only by the owner or agency admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative admin UID registry."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ProjectOrder" },
+      "description": "Client project enquiries and active/completed managed orders."
+    },
+    "/orders/{orderId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/OrderMessage" },
+      "description": "Support messages scoped to a project order."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceConfig" },
+      "description": "Publicly readable service configurations and editable pricing tiers managed by admins."
+    },
+    "/portfolio/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Publicly readable portfolio showcase projects managed by admins."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Publicly readable verified client testimonials managed by admins."
+    }
+  }
+}
